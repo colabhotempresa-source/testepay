@@ -71,10 +71,11 @@
             --gold: #f59e0b;
             --gold-dark: #d97706;
             
-            /* Cores Black November */
-            --bf-red: #ef4444;
-            --bf-red-dark: #b91c1c;
-            --bf-orange: #f97316;
+            /* Cores Natal */
+            --xmas-red: #dc2626;
+            --xmas-red-dark: #991b1b;
+            --xmas-green: #16a34a;
+            --xmas-gold: #fbbf24;
 
             --dark: #0a0a12;
             --darker: #05050a;
@@ -105,7 +106,7 @@
             color: var(--light);
             font-family: 'Inter', sans-serif;
             line-height: 1.7;
-            padding-top: 116px; /* Ajustado por causa do Banner BF */
+            padding-top: 116px; /* Ajustado por causa do Banner Natal */
             overflow-x: hidden;
             -webkit-user-select: none;
             -moz-user-select: none;
@@ -152,11 +153,11 @@
             user-select: text;
         }
 
-        /* Banner Black Friday */
-        .bf-banner {
+        /* Banner Natal */
+        .xmas-banner {
             position: fixed;
             top: 0; left: 0; width: 100%;
-            background: linear-gradient(90deg, #7f1d1d, var(--bf-red), var(--bf-orange));
+            background: linear-gradient(90deg, #991b1b, var(--xmas-red), #b45309);
             color: white;
             text-align: center;
             padding: 10px 15px;
@@ -173,7 +174,7 @@
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             position: fixed;
-            top: 40px; /* Altura do Banner BF */
+            top: 40px; /* Altura do Banner Natal */
             left: 0;
             width: 100%;
             z-index: 1000;
@@ -374,13 +375,13 @@
 
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 35px var(--primary-glow); }
 
-        .btn-bf {
-            background: linear-gradient(135deg, var(--bf-red), var(--bf-orange));
+        .btn-xmas {
+            background: linear-gradient(135deg, var(--xmas-red), var(--xmas-gold));
             color: white;
-            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.3);
         }
 
-        .btn-bf:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(239, 68, 68, 0.5); }
+        .btn-xmas:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(220, 38, 38, 0.5); }
 
         .btn-secondary {
             background-color: transparent;
@@ -409,8 +410,8 @@
         }
 
         .promo-timer {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.08), rgba(249, 115, 22, 0.04));
-            border: 1.5px solid rgba(239, 68, 68, 0.25);
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(251, 191, 36, 0.04));
+            border: 1.5px solid rgba(220, 38, 38, 0.25);
             border-radius: 50px;
             padding: 16px 28px;
             margin: 0 auto 50px;
@@ -419,11 +420,11 @@
             align-items: center;
             justify-content: center;
             gap: 18px;
-            box-shadow: 0 4px 25px rgba(239, 68, 68, 0.1);
+            box-shadow: 0 4px 25px rgba(220, 38, 38, 0.1);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
         }
-        .promo-timer i { color: var(--bf-red); font-size: 1.7rem; }
+        .promo-timer i { color: var(--xmas-red); font-size: 1.7rem; }
         .timer-text { font-size: 1.1rem; font-weight: 600; color: var(--light); white-space: nowrap; }
         .timer-clock {
             background: var(--darker);
@@ -432,9 +433,9 @@
             font-family: 'Space Grotesk', monospace;
             font-size: 1.7rem;
             font-weight: 700;
-            color: var(--bf-red);
+            color: var(--xmas-red);
             letter-spacing: 2px;
-            border: 1px solid rgba(239, 68, 68, 0.3);
+            border: 1px solid rgba(220, 38, 38, 0.3);
         }
 
         .section { padding: 70px 0; }
@@ -522,7 +523,7 @@
         .badge-new { background-color: #3b82f6; color: white; }
         .badge-promo { background: linear-gradient(135deg, #f59e0b, #ef4444); color: white; }
         .badge-special { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a1a1a; }
-        .badge-promo-limitada { background: #ef4444; color: white; box-shadow: 0 0 14px rgba(239, 68, 68, 0.5); border: 1px solid #fca5a5; }
+        .badge-promo-limitada { background: #dc2626; color: white; box-shadow: 0 0 14px rgba(220, 38, 38, 0.5); border: 1px solid #fca5a5; }
         .badge-desconto { background: linear-gradient(135deg, #10b981, #059669); color: white; box-shadow: 0 0 14px rgba(16, 185, 129, 0.5); }
         .badge-bypass { background: linear-gradient(135deg, #22c55e, #059669); color: white; box-shadow: 0 0 14px rgba(34, 197, 94, 0.5); border: 1px solid #86efac; }
         .badge-vitalicio { background: linear-gradient(135deg, #10b981, #059669); color: white; border: 1px solid #34d399; box-shadow: 0 0 10px rgba(16,185,129,0.4); }
@@ -934,7 +935,8 @@
         .faq-item.active .faq-question i { transform: rotate(180deg); color: var(--primary-light); }
         .faq-item.active .faq-answer { padding: 0 22px 20px; max-height: 500px; }
 
-        .modal {
+        /* MODAL DE MANUTENÇÃO */
+        .maintenance-modal {
             display: none;
             position: fixed;
             top: 0; left: 0;
@@ -942,26 +944,25 @@
             height: 100%;
             background-color: rgba(5, 5, 10, 0.96);
             z-index: 2000;
-            align-items: flex-start;
+            align-items: center;
             justify-content: center;
             padding: 20px;
-            overflow-y: auto;
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
         }
 
-        .modal.active { display: flex; }
+        .maintenance-modal.active { display: flex; }
 
-        .modal-content {
+        .maintenance-content {
             background-color: var(--card);
             border-radius: var(--radius-xl);
-            padding: 36px 30px;
-            max-width: 600px;
+            padding: 40px 32px;
+            max-width: 520px;
             width: 100%;
             position: relative;
             border: 1px solid var(--border-light);
             box-shadow: var(--shadow-lg);
-            margin: auto;
+            text-align: center;
             animation: modalIn 0.3s ease;
         }
 
@@ -970,163 +971,76 @@
             to { opacity: 1; transform: scale(1); }
         }
 
-        .close-modal {
-            position: absolute;
-            top: 14px; right: 18px;
-            font-size: 2rem;
+        .maintenance-icon {
+            font-size: 3.5rem;
+            color: var(--xmas-gold);
+            margin-bottom: 20px;
+            animation: pulseIcon 2s infinite alternate;
+        }
+
+        @keyframes pulseIcon {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .maintenance-title {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: var(--light);
+            font-weight: 700;
+        }
+
+        .maintenance-text {
+            font-size: 1rem;
             color: var(--muted);
-            background: none;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-            line-height: 1;
-        }
-
-        .close-modal:hover { color: var(--light); transform: rotate(90deg); }
-
-        .modal-title { font-size: 1.7rem; margin-bottom: 6px; text-align: center; color: var(--light); font-weight: 600; }
-        .modal-subtitle { text-align: center; color: var(--muted); margin-bottom: 24px; font-size: 0.92rem; }
-
-        .modal-product-info {
-            background-color: rgba(124, 58, 237, 0.08);
-            padding: 16px 20px;
-            border-radius: var(--radius-md);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 22px;
-            border: 1px solid rgba(124, 58, 237, 0.15);
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .modal-product-name { font-weight: 600; color: var(--light); font-size: 1.05rem; }
-        .modal-product-price { font-weight: 700; color: var(--primary-light); font-family: 'Space Grotesk', sans-serif; font-size: 1.35rem; }
-
-        .payment-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            line-height: 1.7;
             margin-bottom: 24px;
         }
 
-        .payment-tab {
-            padding: 16px;
-            text-align: center;
-            background-color: var(--darker);
-            border: 2px solid var(--border);
+        .maintenance-text strong {
+            color: var(--xmas-gold);
+        }
+
+        .maintenance-product-box {
+            background: rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(220, 38, 38, 0.25);
             border-radius: var(--radius-md);
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: var(--muted);
-            transition: var(--transition);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            padding: 14px 20px;
+            margin-bottom: 24px;
+            text-align: left;
         }
 
-        .payment-tab:hover { border-color: var(--border-light); color: var(--light); }
-
-        .payment-tab.active {
-            background-color: rgba(124, 58, 237, 0.1);
-            border-color: var(--primary);
-            color: var(--primary-light);
-            box-shadow: 0 0 20px rgba(124, 58, 237, 0.2);
-        }
-
-        .payment-tab i { font-size: 1.4rem; }
-        .payment-tab span { font-size: 0.8rem; font-weight: 500; color: var(--muted); }
-        .payment-tab.active span { color: var(--primary-light); }
-
-        .payment-pane { display: none; }
-        .payment-pane.active { display: block; }
-
-        .coupon-section {
-            margin-bottom: 18px;
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-        .coupon-section input {
-            flex: 1;
-            padding: 11px 14px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border);
-            background: var(--darker);
-            color: var(--light);
-            font-size: 0.9rem;
-            font-family: 'Inter', sans-serif;
-        }
-        .coupon-section input:focus { outline: none; border-color: var(--primary); }
-        .coupon-section button {
-            padding: 11px 18px;
-            background: var(--gold);
-            color: #1a1a1a;
-            border: none;
-            border-radius: var(--radius-sm);
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: var(--transition);
-            white-space: nowrap;
-        }
-        .coupon-section button:hover { background: var(--gold-dark); }
-
-        .form-section-title {
-            font-size: 0.8rem;
-            font-weight: 700;
+        .maintenance-product-box .prod-label {
+            font-size: 0.75rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--muted);
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .form-section-title::after { content: ''; height: 1px; flex: 1; background-color: var(--border); }
-
-        .form-group { margin-bottom: 16px; }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 0.82rem;
             font-weight: 600;
-            color: var(--muted);
+            margin-bottom: 4px;
         }
 
-        .form-group input {
-            width: 100%;
-            padding: 12px 14px;
-            background-color: var(--darker);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
+        .maintenance-product-box .prod-name {
+            font-size: 1.05rem;
+            font-weight: 600;
             color: var(--light);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.95rem;
-            transition: var(--transition);
+            margin-bottom: 4px;
         }
 
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+        .maintenance-product-box .prod-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--xmas-gold);
+            font-family: 'Space Grotesk', sans-serif;
         }
 
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-        .form-error { color: var(--red); font-size: 0.72rem; margin-top: 4px; display: none; }
-        .has-error input { border-color: var(--red); }
-        .has-error .form-error { display: block; }
-
-        .btn-gerar-pix {
+        .btn-telegram-support {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 16px;
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
             color: white;
             border: none;
             border-radius: var(--radius-sm);
@@ -1134,303 +1048,34 @@
             font-size: 1.05rem;
             cursor: pointer;
             transition: var(--transition);
-            margin-top: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 4px 18px var(--primary-glow);
+            text-decoration: none;
+            box-shadow: 0 6px 25px rgba(14, 165, 233, 0.4);
             font-family: 'Inter', sans-serif;
         }
 
-        .btn-gerar-pix:hover { transform: translateY(-2px); box-shadow: 0 6px 28px var(--primary-glow); }
-        .btn-gerar-pix:disabled { opacity: 0.7; cursor: not-allowed; transform: none; box-shadow: none; }
-
-        #pixArea { display: none; text-align: center; }
-
-        .pix-success-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            color: var(--green);
-            font-weight: 600;
-            margin-bottom: 20px;
-            font-size: 1rem;
+        .btn-telegram-support:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 35px rgba(14, 165, 233, 0.6);
+            background: linear-gradient(135deg, #0284c7, #1d4ed8);
         }
 
-        .qr-wrapper {
-            background-color: white;
-            padding: 14px;
-            border-radius: var(--radius-md);
-            display: inline-block;
-            margin-bottom: 8px;
-            box-shadow: var(--shadow-md);
+        .btn-telegram-support i {
+            font-size: 1.4rem;
         }
 
-        #qrCodeImg {
-            width: 190px;
-            height: 190px;
-            display: block;
-            border-radius: 4px;
-        }
-
-        .qr-label { color: #1a1a1a; font-size: 0.75rem; font-weight: 600; margin-top: 8px; }
-
-        .gateway-notice {
-            background-color: rgba(59, 130, 246, 0.06);
-            border: 1px solid rgba(59, 130, 246, 0.15);
-            border-radius: var(--radius-sm);
-            padding: 10px 14px;
-            margin: 14px 0 16px;
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-            font-size: 0.78rem;
-            color: #93c5fd;
-            line-height: 1.5;
-            text-align: left;
-        }
-
-        .gateway-notice i { color: #3b82f6; font-size: 0.85rem; flex-shrink: 0; margin-top: 1px; }
-
-        .or-divider {
-            margin: 16px 0;
-            color: var(--muted);
-            font-size: 0.85rem;
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .or-divider::before, .or-divider::after {
-            content: '';
-            height: 1px;
-            flex: 1;
-            background-color: var(--border);
-        }
-
-        .pix-code-label {
-            text-align: left;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--muted);
-            margin-bottom: 6px;
-        }
-
-        .pix-code-box {
-            background-color: var(--darker);
-            padding: 14px;
-            border-radius: var(--radius-sm);
-            border: 1px dashed rgba(124, 58, 237, 0.5);
-            color: var(--light);
-            font-family: 'Space Grotesk', monospace;
-            font-size: 0.82rem;
-            word-break: break-all;
-            margin-bottom: 12px;
-            max-height: 90px;
-            overflow-y: auto;
-            text-align: left;
-        }
-
-        .btn-copiar-pix {
-            width: 100%;
-            padding: 12px;
-            background-color: rgba(124, 58, 237, 0.08);
-            color: var(--primary-light);
-            border: 1px solid rgba(124, 58, 237, 0.3);
-            border-radius: var(--radius-sm);
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            font-size: 0.9rem;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .btn-copiar-pix:hover { background-color: var(--primary); color: white; }
-        .btn-copiar-pix.copied { background-color: var(--green); border-color: var(--green); color: white; }
-
-        .payment-status {
-            margin-top: 20px;
-            padding: 16px;
-            border-radius: var(--radius-md);
-            text-align: left;
-        }
-
-        .payment-status.pending { background-color: rgba(245, 158, 11, 0.06); border: 1px solid rgba(245, 158, 11, 0.2); }
-        .payment-status.paid { background-color: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.2); }
-
-        .status-icon { font-size: 1.6rem; margin-bottom: 6px; }
-        .status-text { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
-        .status-sub { font-size: 0.82rem; color: var(--muted); }
-
-        .btn-verificar {
-            width: 100%;
-            padding: 12px;
-            background-color: var(--border);
-            color: var(--light);
-            border: none;
-            border-radius: var(--radius-sm);
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
+        .maintenance-footer-note {
             margin-top: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-size: 0.9rem;
-            font-family: 'Inter', sans-serif;
-        }
-
-        .btn-verificar:hover { background-color: var(--primary); }
-
-        .expiry-note {
-            margin-top: 14px;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             color: var(--muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-        }
-
-        .modal-telegram {
-            margin-top: 24px;
-            padding-top: 18px;
-            border-top: 1px solid var(--border);
-            text-align: center;
-        }
-
-        .modal-telegram p { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
-
-        .crypto-box {
-            background-color: var(--darker);
-            border-radius: var(--radius-md);
-            padding: 20px;
-            text-align: center;
-            border: 1px solid var(--border);
-        }
-
-        .crypto-amount-label { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
-
-        .crypto-amount {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: var(--gold);
-            font-family: 'Space Grotesk', sans-serif;
-            margin-bottom: 4px;
-        }
-
-        .crypto-currency { font-size: 1rem; color: var(--muted); margin-bottom: 16px; }
-
-        .crypto-address-label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--muted);
-            text-align: left;
-            margin-bottom: 6px;
-        }
-
-        .crypto-address {
-            background-color: var(--dark);
-            padding: 12px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border);
-            font-family: 'Space Grotesk', monospace;
-            font-size: 0.85rem;
-            word-break: break-all;
-            color: var(--light);
-            margin-bottom: 14px;
-            text-align: left;
-        }
-
-        .btn-copiar-crypto {
-            width: 100%;
-            padding: 12px;
-            background-color: rgba(245, 158, 11, 0.1);
-            color: var(--gold);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-            border-radius: var(--radius-sm);
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            font-size: 0.9rem;
-            font-family: 'Inter', sans-serif;
         }
 
-        .btn-copiar-crypto:hover { background-color: var(--gold); color: #1a1a1a; }
-        .btn-copiar-crypto.copied { background-color: var(--green); border-color: var(--green); color: white; }
-
-        .crypto-note {
-            font-size: 0.75rem;
-            color: var(--muted);
-            margin-top: 12px;
-            display: flex;
-            align-items: flex-start;
-            gap: 6px;
-            text-align: left;
+        .maintenance-footer-note i {
+            color: var(--green);
         }
-
-        .crypto-note i { color: var(--gold); margin-top: 2px; flex-shrink: 0; }
-
-        .pix-cpf-fixo {
-            background: rgba(124, 58, 237, 0.06);
-            border: 1px dashed rgba(124, 58, 237, 0.25);
-            border-radius: var(--radius-sm);
-            padding: 10px 14px;
-            margin-top: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .pix-cpf-fixo .cpf-label {
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .pix-cpf-fixo .cpf-value {
-            font-family: 'Space Grotesk', monospace;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--primary-light);
-            letter-spacing: 0.3px;
-            background: var(--darker);
-            padding: 3px 10px;
-            border-radius: 4px;
-            border: 1px solid rgba(124, 58, 237, 0.2);
-            word-break: break-all;
-            max-width: 100%;
-        }
-
-        .pix-cpf-fixo .cpf-copy-btn {
-            background: none;
-            border: none;
-            color: var(--muted);
-            cursor: pointer;
-            font-size: 0.85rem;
-            padding: 4px 6px;
-            border-radius: 4px;
-            transition: var(--transition);
-        }
-
-        .pix-cpf-fixo .cpf-copy-btn:hover { color: var(--primary-light); background: rgba(124, 58, 237, 0.1); }
 
         .support-fab {
             position: fixed;
@@ -1618,7 +1263,7 @@
             .channels-grid, .security-grid, .testimonials-grid { grid-template-columns: 1fr; max-width: 450px; margin: 0 auto; }
             .footer-content { grid-template-columns: 1fr; text-align: center; gap: 24px; }
             .footer-links { display: flex; flex-direction: column; align-items: center; }
-            .modal-content { padding: 28px 20px; }
+            .maintenance-content { padding: 28px 20px; }
             .form-row { grid-template-columns: 1fr; gap: 8px; }
             .support-fab { bottom: 88px; right: 14px; }
             .support-btn { width: 50px; height: 50px; font-size: 1.5rem; }
@@ -1642,15 +1287,15 @@
             .support-btn { width: 44px; height: 44px; font-size: 1.3rem; }
             .pix-cpf-fixo .cpf-value { font-size: 0.72rem; padding: 3px 8px; }
             .crypto-amount { font-size: 1.6rem; }
-            .bf-banner { font-size: 0.7rem; padding: 8px; }
+            .xmas-banner { font-size: 0.7rem; padding: 8px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Banner Black Friday -->
-    <div class="bf-banner">
-        <i class="fas fa-fire"></i> BLACK NOVEMBER: Ofertas Especiais de Novembro <i class="fas fa-fire"></i>
+    <!-- Banner de Natal -->
+    <div class="xmas-banner">
+        <i class="fas fa-tree"></i> NATAL COLAB HOT PRO: Ofertas Especiais de Dezembro <i class="fas fa-gift"></i>
     </div>
 
     <header id="mainHeader">
@@ -1688,7 +1333,7 @@
                 <div class="badge"><i class="fas fa-gem"></i><span>Garantia de 7 Dias</span></div>
             </div>
             <div class="hero-cta">
-                <a href="#products" class="btn btn-bf"><i class="fas fa-shopping-cart"></i> Ver Ferramentas</a>
+                <a href="#products" class="btn btn-xmas"><i class="fas fa-shopping-cart"></i> Ver Ferramentas</a>
                 <a href="#kl-remota" class="btn btn-primary"><i class="fas fa-crown"></i> KL Remota BT MOB</a>
             </div>
         </div>
@@ -1697,7 +1342,7 @@
     <div class="container" style="margin-bottom: 20px;">
         <div class="promo-timer">
             <i class="fas fa-hourglass-half"></i>
-            <span class="timer-text">OFERTA RELÂMPAGO termina em:</span>
+            <span class="timer-text">OFERTA DE NATAL termina em:</span>
             <span class="timer-clock" id="promoTimer">15:00</span>
         </div>
     </div>
@@ -2293,134 +1938,45 @@
         </div>
     </section>
 
-    <div id="paymentModal" class="modal">
-        <div class="modal-content">
-            <button class="close-modal" id="closeModal" aria-label="Fechar">&times;</button>
-            <h3 class="modal-title">FINALIZAR COMPRA</h3>
-            <p class="modal-subtitle">Escolha o método de pagamento e conclua</p>
-            <div class="modal-product-info">
-                <span class="modal-product-name" id="modalProductName">—</span>
-                <span class="modal-product-price" id="modalProductPrice">R$0,00</span>
+    <!-- Modal de Manutenção (substitui o checkout) -->
+    <div id="maintenanceModal" class="maintenance-modal">
+        <div class="maintenance-content">
+            <div class="maintenance-icon">
+                <i class="fas fa-tools"></i>
+            </div>
+            <h3 class="maintenance-title">Sistema em Manutenção</h3>
+            <p class="maintenance-text">
+                Nosso sistema de checkout automático está passando por uma <strong>atualização programada</strong> para melhorar sua experiência.
+                <br><br>
+                Para adquirir este produto, fale diretamente com nossa equipe de suporte no Telegram. O atendimento é <strong>rápido, seguro e humanizado</strong>.
+            </p>
+
+            <div class="maintenance-product-box">
+                <div class="prod-label">Produto de interesse</div>
+                <div class="prod-name" id="maintProductName">—</div>
+                <div class="prod-price" id="maintProductPrice">R$ 0,00</div>
             </div>
 
-            <div class="payment-tabs">
-                <div class="payment-tab active" data-tab="pix">
-                    <i class="fas fa-qrcode"></i> PIX
-                    <span>Pagamento instantâneo</span>
-                </div>
-                <div class="payment-tab" data-tab="crypto">
-                    <i class="fab fa-bitcoin"></i> Cripto (USDT)
-                    <span>TRC-20</span>
-                </div>
-            </div>
+            <a href="#" class="btn-telegram-support" id="telegramSupportBtn" target="_blank">
+                <i class="fab fa-telegram-plane"></i>
+                Falar com o Suporte no Telegram
+            </a>
 
-            <div class="payment-pane active" id="pane-pix">
-                <div class="coupon-section">
-                    <input type="text" id="couponInput" placeholder="Cupom de desconto">
-                    <button id="applyCoupon">Aplicar</button>
-                </div>
-
-                <div id="formSection">
-                    <p class="form-section-title">Seus dados</p>
-                    <div class="form-group" id="grp-name">
-                        <label for="inputName">Nome completo *</label>
-                        <input type="text" id="inputName" placeholder="Ex: João da Silva" autocomplete="name">
-                        <span class="form-error">Informe seu nome completo.</span>
-                    </div>
-                    <div class="form-row">
-                        <div class="form-group" id="grp-cpf">
-                            <label for="inputCPF">CPF *</label>
-                            <input type="text" id="inputCPF" placeholder="000.000.000-00" maxlength="14">
-                            <span class="form-error">CPF inválido.</span>
-                        </div>
-                        <div class="form-group" id="grp-phone">
-                            <label for="inputPhone">Celular *</label>
-                            <input type="text" id="inputPhone" placeholder="(11) 99999-9999" maxlength="15">
-                            <span class="form-error">Celular inválido.</span>
-                        </div>
-                    </div>
-                    <div class="form-group" id="grp-email">
-                        <label for="inputEmail">E-mail *</label>
-                        <input type="email" id="inputEmail" placeholder="seuemail@exemplo.com">
-                        <span class="form-error">E-mail inválido.</span>
-                    </div>
-                    <button class="btn-gerar-pix" id="btnGerarPix">
-                        <i class="fas fa-qrcode"></i> Gerar PIX agora
-                    </button>
-                </div>
-
-                <div id="pixArea">
-                    <div class="pix-success-row">
-                        <i class="fas fa-check-circle"></i>
-                        <span>PIX gerado! Pague agora e receba acesso imediato.</span>
-                    </div>
-
-                    <div class="qr-wrapper">
-                        <img id="qrCodeImg" alt="QR Code PIX" style="display:block; width:190px; height:190px;">
-                        <p class="qr-label">Escaneie com o app do seu banco</p>
-                    </div>
-
-                    <div class="pix-cpf-fixo">
-                        <span class="cpf-label"><i class="fas fa-id-card"></i> Pix Copia e Cola:</span>
-                        <span class="cpf-value" id="cpfFixoValue">—</span>
-                        <button class="cpf-copy-btn" id="cpfCopyBtn" title="Copiar Chave PIX"><i class="fas fa-copy"></i></button>
-                    </div>
-
-                    <div class="gateway-notice">
-                        <i class="fas fa-info-circle"></i>
-                        <span><strong>Nota:</strong> Seu banco pode exibir um alerta de segurança ao processar este PIX. Isso é normal e ocorre devido à verificação automática do nosso gateway de pagamento. A transação é 100% segura.</span>
-                    </div>
-
-                    <div class="or-divider">ou copie o código abaixo</div>
-                    <p class="pix-code-label"><i class="fas fa-align-left"></i> Pix Copia e Cola</p>
-                    <div class="pix-code-box" id="pixCopyCode">—</div>
-                    <button class="btn-copiar-pix" id="btnCopiarPix">
-                        <i class="fas fa-copy"></i> Copiar código PIX
-                    </button>
-                    <div class="payment-status pending" id="paymentStatus">
-                        <div class="status-icon">⏳</div>
-                        <div class="status-text">Aguardando pagamento</div>
-                        <div class="status-sub">Acesso liberado automaticamente após confirmação</div>
-                    </div>
-                    <button class="btn-verificar" id="btnVerificar">
-                        <i class="fas fa-sync-alt"></i> Já paguei, verificar
-                    </button>
-                    <p class="expiry-note"><i class="fas fa-clock"></i> PIX válido por 30 minutos</p>
-                </div>
-            </div>
-
-            <div class="payment-pane" id="pane-crypto">
-                <div class="crypto-box">
-                    <p class="crypto-amount-label">Valor a pagar (USDT TRC-20)</p>
-                    <p class="crypto-amount" id="cryptoAmount">0.00</p>
-                    <p class="crypto-currency">USDT</p>
-                    <p class="crypto-address-label">Endereço da carteira:</p>
-                    <div class="crypto-address" id="cryptoAddress">TNqwcs8yarxAZLtwZzgzk4MS4Uy6sC87f3</div>
-                    <button class="btn-copiar-crypto" id="btnCopiarCrypto">
-                        <i class="fas fa-copy"></i> Copiar Endereço
-                    </button>
-                    <div class="crypto-note">
-                        <i class="fas fa-info-circle"></i>
-                        <span>Envie exatamente o valor em USDT para o endereço acima. Após a confirmação na rede, seu acesso será liberado automaticamente.</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal-telegram">
-                <p>Dúvidas? Fale com nosso suporte:</p>
-                <a href="https://t.me/suphotvip" target="_blank" class="btn btn-secondary btn-small">
-                    <i class="fab fa-telegram"></i> @suphotvip
-                </a>
-            </div>
+            <p class="maintenance-footer-note">
+                <i class="fas fa-check-circle"></i> Atendimento exclusivo via <strong>@suphotvip</strong>
+            </p>
         </div>
     </div>
+
+    <!-- O modal de pagamento original foi removido, mas mantive os IDs de produtos para referência -->
+    <!-- O restante do código JavaScript será responsável por abrir o modal de manutenção -->
 
     <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
                     <h4>COLAB HOT PRO</h4>
-                    <p>Ferramentas digitais profissionais para automação, gestão e alto desempenho.</p>
+                    <p>Soluções digitais premium para automação, gestão e alto desempenho. Ferramentas exclusivas, segurança total e entrega automática.</p>
                 </div>
                 <div class="footer-column">
                     <h4>Links Rápidos</h4>
@@ -2428,617 +1984,208 @@
                         <li><a href="#products">Ferramentas</a></li>
                         <li><a href="#kl-remota">KL Remota</a></li>
                         <li><a href="#especiais">Especiais</a></li>
-                        <li><a href="#channels">Canais</a></li>
                         <li><a href="#faq">FAQ</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
-                    <h4>Produtos</h4>
+                    <h4>Suporte</h4>
                     <ul class="footer-links">
-                        <li><a href="#" class="footer-buy-link" data-product="Clonador de Canais" data-price="69.90">Clonador de Canais</a></li>
-                        <li><a href="#" class="footer-buy-link" data-product="Espelhador de Canais" data-price="69.90">Espelhador de Canais</a></li>
-                        <li><a href="#" class="footer-buy-link" data-product="Combo Completo" data-price="299.90">Combo Completo</a></li>
-                        <li><a href="#" class="footer-buy-link" data-product="BYPASS" data-price="350.00">Bypass Premium</a></li>
+                        <li><a href="https://t.me/suphotvip" target="_blank">Telegram: @suphotvip</a></li>
+                        <li><a href="https://t.me/+Dij9Byo_W4k1ZWYx" target="_blank">Canal Oficial</a></li>
+                        <li><a href="https://t.me/+NcURgd7COrVhYTUx" target="_blank">Feedbacks</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Segurança</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Garantia de 7 Dias</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>© 2024 COLAB HOT PRO. Todos os direitos reservados.</p>
-                <p style="margin-top:8px;font-size:0.78rem;">CNPJ: 08.716.451/0001-74</p>
+                <p>&copy; 2026 COLAB HOT PRO. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
 
-    <div class="music-player"><button class="music-toggle" id="musicToggle"><i class="fas fa-play"></i></button></div>
+    <div class="music-player">
+        <button class="music-toggle" id="musicToggle" title="Música de fundo">
+            <i class="fas fa-music"></i>
+        </button>
+    </div>
+
     <div class="toast" id="toast"></div>
-    <audio id="backgroundMusic" loop><source src="music2.mp3" type="audio/mpeg"></audio>
 
     <script>
-    (() => {
-        'use strict';
+        // Configurações gerais
+        const TELEGRAM_USER = 'suphotvip';
+        const TELEGRAM_BASE_URL = 'https://t.me/';
 
-        const OFFICIAL_PRICES = Object.freeze({
-            'ManyCam + Método de Tela Cheia': 49.90,
-            'ManyCam + Método de Tela Cheia (com instalação)': 149.90,
-            'ManyCam PRO': 39.90,
-            'Método Tela Cheia WhatsApp': 29.90,
-            'Espelhador de Canais': 69.90,
-            'Clonador de Canais': 69.90,
-            'Editor de Mídia em Massa': 32.90,
-            'Extrator de Membros': 249.90,
-            'Combo Completo': 299.90,
-            '1.000 membros para Telegram': 33.00,
-            '2.000 membros para Telegram': 66.00,
-            '5.000 membros para Telegram': 165.00,
-            '10.000 membros para Telegram': 275.00,
-            'KL REMOTA BT MOB V4.2 (Semanal)': 150.00,
-            'KL REMOTA BT MOB V4.2 (Mensal)': 350.00,
-            'KL REMOTA BT MOB V4.6 (Mensal)': 449.90,
-            'KL REMOTA BT MOB V5.1.0 (Mensal)': 749.90,
-            'BYPASS': 350.00,
-            'ESQUEMA HONDA': 449.00,
-            'ESQUEMA VIVA SORTE + MODIFICADOR DE VOZ': 950.00,
-            'DEEPFAKE EM TEMPO REAL': 299.00,
-            'CLONADOR DE VOZ EM TEMPO REAL IA': 548.90,
-            'MODIFICADOR DE VOZ BÁSICO IA': 273.90,
-            'HOT MILIONARIO': 493.90
-        });
+        // Elementos do DOM
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const maintenanceModal = document.getElementById('maintenanceModal');
+        const maintProductName = document.getElementById('maintProductName');
+        const maintProductPrice = document.getElementById('maintProductPrice');
+        const telegramSupportBtn = document.getElementById('telegramSupportBtn');
 
-        Object.defineProperty(window, 'OFFICIAL_PRICES', { value: OFFICIAL_PRICES, writable: false, configurable: false });
-
-        window.loadVideo = function(element, videoId, startTime) {
-            if (startTime === undefined) startTime = 0;
-            let embedUrl = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0';
-            if (startTime > 0) embedUrl += '&start=' + startTime;
-            element.innerHTML = '<iframe class="video-iframe" src="' + embedUrl + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
-            element.style.cursor = 'default';
-            element.onclick = null;
-        };
-
-        function validatePrice(productName, price) {
-            const officialPrice = OFFICIAL_PRICES[productName];
-            if (officialPrice === undefined) return false;
-            if (Math.abs(officialPrice - price) > 0.01) return false;
-            return true;
-        }
-
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('keydown', e => {
-            if (e.ctrlKey && ['u','U','s','S','i','I','j','J','c','C','p','P'].includes(e.key)) {
-                e.preventDefault(); e.stopPropagation(); return false;
-            }
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key))) {
-                e.preventDefault(); e.stopPropagation(); return false;
-            }
-        });
-        document.addEventListener('keyup', e => {
-            if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key))) {
-                e.preventDefault(); e.stopPropagation(); return false;
-            }
-        });
-        document.addEventListener('selectstart', e => {
-            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') e.preventDefault();
-        });
-        document.addEventListener('copy', e => {
-            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); return false; }
-        });
-        document.addEventListener('cut', e => {
-            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); return false; }
-        });
-
-        const integrityObserver = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.type === 'attributes' && mutation.target.hasAttribute && mutation.target.hasAttribute('data-price')) {
-                    const productName = mutation.target.getAttribute('data-product');
-                    const currentPrice = parseFloat(mutation.target.getAttribute('data-price'));
-                    if (productName && OFFICIAL_PRICES[productName] && Math.abs(OFFICIAL_PRICES[productName] - currentPrice) > 0.01) {
-                        mutation.target.setAttribute('data-price', OFFICIAL_PRICES[productName].toString());
-                    }
-                }
-            });
-        });
-        integrityObserver.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['data-price'] });
-
-        const COUPON_CODE = 'COLAB5';
-        const DISCOUNT = 0.05;
-        const USDT_RATE = 5.50;
-
-        function startPromoTimer(duration) {
-            if (duration === undefined) duration = 15 * 60;
-            const timerEl = document.getElementById('promoTimer');
-            let time = duration;
-            function updateTimer() {
-                const mins = Math.floor(time / 60);
-                const secs = time % 60;
-                timerEl.textContent = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
-                if (time <= 0) { timerEl.textContent = 'EXPIRADO'; }
-                else { time--; setTimeout(updateTimer, 1000); }
-            }
-            updateTimer();
-        }
-        startPromoTimer();
-
-        let currentTransactionId = null;
-        let pollingInterval = null;
-        let currentProduct = { productName: '', price: 0 };
-        let originalPrice = 0;
-
-        function showToast(msg, type = 'success') {
-            const t = document.getElementById('toast');
-            t.textContent = msg;
-            t.style.backgroundColor = type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6';
-            t.classList.add('show');
-            setTimeout(() => t.classList.remove('show'), 3500);
-        }
-
-        const cpfInput = document.getElementById('inputCPF');
-        const phoneInput = document.getElementById('inputPhone');
-        if (cpfInput) cpfInput.addEventListener('input', function () {
-            this.value = this.value.replace(/\D/g,'').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
-        });
-        if (phoneInput) phoneInput.addEventListener('input', function () {
-            this.value = this.value.replace(/\D/g,'').replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d{4})$/,'$1-$2');
-        });
-
-        function cleanNum(v) { return v.replace(/\D/g,''); }
-        function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
-        function validCPF(cpf) {
-            cpf = cleanNum(cpf);
-            if (cpf.length !== 11 || /^(\d)\1+$/.test(cpf)) return false;
-            let s = 0;
-            for (let i = 0; i < 9; i++) s += +cpf[i] * (10 - i);
-            let r = (s * 10) % 11; if (r >= 10) r = 0;
-            if (r !== +cpf[9]) return false;
-            s = 0;
-            for (let i = 0; i < 10; i++) s += +cpf[i] * (11 - i);
-            r = (s * 10) % 11; if (r >= 10) r = 0;
-            return r === +cpf[10];
-        }
-
-        function setErr(id, v) { document.getElementById(id)?.classList.toggle('has-error', v); }
-
-        function validateForm() {
-            const name = document.getElementById('inputName').value.trim();
-            const cpf = document.getElementById('inputCPF').value;
-            const phone = document.getElementById('inputPhone').value;
-            const email = document.getElementById('inputEmail').value.trim();
-            let ok = true;
-            const nameOk = name.split(/\s+/).length >= 2;
-            setErr('grp-name', !nameOk); if (!nameOk) ok = false;
-            setErr('grp-cpf', !validCPF(cpf)); if (!validCPF(cpf)) ok = false;
-            setErr('grp-phone', cleanNum(phone).length < 10); if (cleanNum(phone).length < 10) ok = false;
-            setErr('grp-email', !validEmail(email)); if (!validEmail(email)) ok = false;
-            return ok;
-        }
-
-        function setStatus(type, icon, title, sub) {
-            const el = document.getElementById('paymentStatus');
-            if (!el) return;
-            el.className = 'payment-status ' + type;
-            el.innerHTML = `<div class="status-icon">${icon}</div><div class="status-text">${title}</div><div class="status-sub">${sub}</div>`;
-        }
-
-        function startPolling(txId) {
-            if (pollingInterval) clearInterval(pollingInterval);
-            pollingInterval = setInterval(async () => {
-                try {
-                    const res = await fetch(`/api/pix/status/${encodeURIComponent(txId)}`).then(r => r.json());
-                    const statusRaw = (res?.status || res?.data?.status || '').toLowerCase();
-                    if (['paid','approved','completed','confirmed','pago','paid_out','succeeded'].includes(statusRaw)) {
-                        clearInterval(pollingInterval);
-                        setStatus('paid','✅','Pagamento confirmado!','Acesso liberado automaticamente!');
-                        const b = document.getElementById('btnVerificar'); if (b) b.style.display = 'none';
-                        showToast('Pagamento confirmado! ✅','success');
-                        if (typeof fbq === 'function') fbq('track','Purchase',{ value: currentProduct.price, currency: 'BRL' });
-                    }
-                } catch (_) { /* silencioso */ }
-            }, 8000);
-        }
-
-        function updateCryptoAmount() {
-            const amountBrl = currentProduct.price;
-            const amountUsdt = (amountBrl / USDT_RATE).toFixed(2);
-            document.getElementById('cryptoAmount').textContent = amountUsdt;
-        }
-
-        function openModal(productName, price) {
-            if (!validatePrice(productName, price)) {
-                showToast('⚠️ ERRO DE SEGURANÇA: Valor do produto inválido.', 'error');
-                return;
-            }
-            originalPrice = price;
-            currentProduct = { productName, price };
-            currentTransactionId = null;
-            if (pollingInterval) clearInterval(pollingInterval);
-
-            document.getElementById('formSection').style.display = 'block';
-            document.getElementById('pixArea').style.display = 'none';
-            document.getElementById('btnVerificar').style.display = 'block';
-            const btnGerar = document.getElementById('btnGerarPix');
-            btnGerar.disabled = false;
-            btnGerar.innerHTML = '<i class="fas fa-qrcode"></i> Gerar PIX agora';
-            ['grp-name','grp-cpf','grp-phone','grp-email'].forEach(id => setErr(id, false));
-            setStatus('pending','⏳','Aguardando pagamento','Acesso liberado automaticamente após confirmação');
-            document.getElementById('modalProductName').textContent = productName;
-            document.getElementById('modalProductPrice').textContent = 'R$' + price.toFixed(2).replace('.',',');
-            document.getElementById('qrCodeImg').removeAttribute('src');
-            document.getElementById('pixCopyCode').textContent = '—';
-            document.getElementById('cpfFixoValue').textContent = '—';
-            updateCryptoAmount();
-            document.querySelectorAll('.payment-tab').forEach(tab => tab.classList.remove('active'));
-            document.querySelector('.payment-tab[data-tab="pix"]').classList.add('active');
-            document.querySelectorAll('.payment-pane').forEach(pane => pane.classList.remove('active'));
-            document.getElementById('pane-pix').classList.add('active');
-            document.getElementById('couponInput').value = '';
-            document.getElementById('paymentModal').classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal() {
-            document.getElementById('paymentModal').classList.remove('active');
-            document.body.style.overflow = '';
-            if (pollingInterval) clearInterval(pollingInterval);
-        }
-
-        document.querySelectorAll('.payment-tab').forEach(tab => {
-            tab.addEventListener('click', function() {
-                const target = this.dataset.tab;
-                document.querySelectorAll('.payment-tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.payment-pane').forEach(p => p.classList.remove('active'));
-                this.classList.add('active');
-                document.getElementById('pane-' + target).classList.add('active');
-            });
-        });
-
-        const klSelect = document.getElementById('kl-special-select');
-        const klBuyBtn = document.getElementById('kl-special-buy');
-        if (klSelect && klBuyBtn) {
-            klSelect.addEventListener('change', function() {
-                const opt = this.options[this.selectedIndex];
-                const productName = opt.dataset.product;
-                const price = parseFloat(opt.value);
-                if (validatePrice(productName, price)) {
-                    klBuyBtn.dataset.price = opt.value;
-                    klBuyBtn.dataset.product = productName;
-                }
+        // Menu mobile
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
             });
         }
 
-        const klV45Select = document.getElementById('kl-v45-select');
-        const klV45Btn = document.getElementById('kl-v45-buy');
-        if (klV45Select && klV45Btn) {
-            klV45Select.addEventListener('change', function() {
-                const opt = this.options[this.selectedIndex];
-                const productName = opt.dataset.product;
-                const price = parseFloat(opt.value);
-                if (validatePrice(productName, price)) {
-                    klV45Btn.dataset.price = opt.value;
-                    klV45Btn.dataset.product = productName;
-                }
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
             });
-        }
-
-        const klV510Select = document.getElementById('kl-v510-select');
-        const klV510Btn = document.getElementById('kl-v510-buy');
-        if (klV510Select && klV510Btn) {
-            klV510Select.addEventListener('change', function() {
-                const opt = this.options[this.selectedIndex];
-                const productName = opt.dataset.product;
-                const price = parseFloat(opt.value);
-                if (validatePrice(productName, price)) {
-                    klV510Btn.dataset.price = opt.value;
-                    klV510Btn.dataset.product = productName;
-                }
-            });
-        }
-
-        document.getElementById('applyCoupon').addEventListener('click', () => {
-            const coupon = document.getElementById('couponInput').value.trim().toUpperCase();
-            if (coupon === COUPON_CODE) {
-                const newPrice = originalPrice * (1 - DISCOUNT);
-                document.getElementById('modalProductPrice').textContent = 'R$' + newPrice.toFixed(2).replace('.',',');
-                currentProduct.price = newPrice;
-                updateCryptoAmount();
-                showToast('Cupom aplicado! 5% de desconto.', 'success');
-            } else {
-                currentProduct.price = originalPrice;
-                document.getElementById('modalProductPrice').textContent = 'R$' + originalPrice.toFixed(2).replace('.',',');
-                updateCryptoAmount();
-                showToast('Cupom inválido.', 'error');
-            }
         });
 
-        document.getElementById('btnGerarPix').addEventListener('click', async () => {
-            if (!validateForm()) { showToast('Preencha todos os campos corretamente.', 'error'); return; }
-            if (!validatePrice(currentProduct.productName, currentProduct.price)) {
-                showToast('⚠️ ERRO CRÍTICO: Preço manipulado detectado.', 'error');
-                closeModal();
-                return;
-            }
-
-            const btn = document.getElementById('btnGerarPix');
-            btn.disabled = true;
-            btn.innerHTML = '<span class="spinner"></span> Gerando PIX...';
-
-            const name  = document.getElementById('inputName').value.trim();
-            const cpf   = cleanNum(document.getElementById('inputCPF').value);
-            const phone = cleanNum(document.getElementById('inputPhone').value);
-            const email = document.getElementById('inputEmail').value.trim();
-            const securePrice = OFFICIAL_PRICES[currentProduct.productName] || currentProduct.price;
-
-            try {
-                const resp = await fetch('/api/pix/create', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        identifier: 'ID_' + Date.now(),
-                        amount: Number(securePrice.toFixed(2)),
-                        description: currentProduct.productName,
-                        client: { name, email, document: cpf, phone }
-                    })
-                });
-
-                const data = await resp.json();
-
-                if (!resp.ok || !data.ok) {
-                    console.error('Resposta SigiloPay:', data);
-                    showToast('Erro: ' + (data?.error || 'falha ao gerar PIX'), 'error');
-                    btn.disabled = false;
-                    btn.innerHTML = '<i class="fas fa-qrcode"></i> Gerar PIX agora';
-                    return;
-                }
-
-                currentTransactionId = data.transactionId || null;
-
-                const qrImg = document.getElementById('qrCodeImg');
-                if (data.qrBase64) {
-                    qrImg.src = data.qrBase64.startsWith('data:')
-                        ? data.qrBase64
-                        : 'data:image/png;base64,' + data.qrBase64;
-                } else if (data.copyPaste) {
-                    qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=380x380&data=' + encodeURIComponent(data.copyPaste);
-                } else {
-                    showToast('Resposta sem QR nem copia-e-cola', 'error');
-                }
-
-                const cc = data.copyPaste || '';
-                document.getElementById('pixCopyCode').textContent = cc || '—';
-                document.getElementById('cpfFixoValue').textContent = cc || '—';
-
-                document.getElementById('formSection').style.display = 'none';
-                document.getElementById('pixArea').style.display = 'block';
-
-                if (currentTransactionId) startPolling(currentTransactionId);
-
-                showToast('PIX gerado! Realize o pagamento 🎉', 'success');
-            } catch (err) {
-                console.error(err);
-                showToast('Erro de rede: ' + err.message, 'error');
-            }
-
-            btn.disabled = false;
-            btn.innerHTML = '<i class="fas fa-qrcode"></i> Gerar PIX agora';
-        });
-
-        document.getElementById('btnVerificar').addEventListener('click', async () => {
-            if (!currentTransactionId) {
-                setStatus('pending','⏳','Pagamento pendente','Aguardando confirmação automática.');
-                showToast('Após o pagamento, o acesso será liberado automaticamente', 'info');
-                return;
-            }
-            const btn = document.getElementById('btnVerificar');
-            btn.disabled = true;
-            try {
-                const res = await fetch(`/api/pix/status/${encodeURIComponent(currentTransactionId)}`).then(r => r.json());
-                const statusRaw = (res?.status || res?.data?.status || '').toLowerCase();
-                if (['paid','approved','completed','confirmed','pago','succeeded'].includes(statusRaw)) {
-                    clearInterval(pollingInterval);
-                    setStatus('paid','✅','Pagamento confirmado!','Acesso liberado automaticamente!');
-                    btn.style.display = 'none';
-                    showToast('Pagamento confirmado! ✅','success');
-                } else {
-                    setStatus('pending','⏳','Ainda não identificamos','Aguarde a confirmação automática.');
-                    showToast('Pagamento ainda não identificado','info');
-                }
-            } catch (e) { showToast('Erro ao verificar: ' + e.message,'error'); }
-            btn.disabled = false;
-        });
-
-        document.getElementById('btnCopiarPix').addEventListener('click', async () => {
-            const code = document.getElementById('pixCopyCode').textContent.trim();
-            if (!code || code === '—') {
-                showToast('Código PIX não disponível.', 'error');
-                return;
-            }
-            try {
-                await navigator.clipboard.writeText(code);
-                const btn = document.getElementById('btnCopiarPix');
-                btn.classList.add('copied');
-                btn.innerHTML = '<i class="fas fa-check"></i> Copiado!';
-                showToast('Código PIX copiado!','success');
-                setTimeout(() => {
-                    btn.classList.remove('copied');
-                    btn.innerHTML = '<i class="fas fa-copy"></i> Copiar código PIX';
-                }, 3000);
-            } catch { showToast('Copie manualmente o código acima.','error'); }
-        });
-
-        document.getElementById('cpfCopyBtn').addEventListener('click', async () => {
-            const cpfValue = document.getElementById('cpfFixoValue').textContent.trim();
-            if (!cpfValue || cpfValue === '—') { showToast('Código PIX não disponível.', 'error'); return; }
-            try {
-                await navigator.clipboard.writeText(cpfValue);
-                const btn = document.getElementById('cpfCopyBtn');
-                btn.innerHTML = '<i class="fas fa-check" style="color:#10b981;"></i>';
-                showToast('Código PIX copiado!','success');
-                setTimeout(() => { btn.innerHTML = '<i class="fas fa-copy"></i>'; }, 2500);
-            } catch {
-                showToast('Copie manualmente: ' + cpfValue, 'info');
-            }
-        });
-
-        document.getElementById('btnCopiarCrypto').addEventListener('click', async () => {
-            const address = document.getElementById('cryptoAddress').textContent.trim();
-            try {
-                await navigator.clipboard.writeText(address);
-                const btn = document.getElementById('btnCopiarCrypto');
-                btn.classList.add('copied');
-                btn.innerHTML = '<i class="fas fa-check"></i> Copiado!';
-                showToast('Endereço USDT copiado!','success');
-                setTimeout(() => {
-                    btn.classList.remove('copied');
-                    btn.innerHTML = '<i class="fas fa-copy"></i> Copiar Endereço';
-                }, 3000);
-            } catch { showToast('Copie manualmente o endereço.','error'); }
-        });
-
-        document.getElementById('closeModal').addEventListener('click', closeModal);
-        document.getElementById('paymentModal').addEventListener('click', e => { if (e.target.id === 'paymentModal') closeModal(); });
-
-        document.querySelectorAll('.btn-buy').forEach(btn =>
-            btn.addEventListener('click', function(e) {
-                e.preventDefault();
-                const productName = this.dataset.product;
-                const price = parseFloat(this.dataset.price);
-                if (!validatePrice(productName, price)) {
-                    showToast('⚠️ ERRO: Preço inválido detectado.', 'error');
-                    return;
-                }
-                openModal(productName, price);
-            })
-        );
-
-        document.querySelectorAll('.footer-buy-link').forEach(link =>
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const productName = this.dataset.product;
-                const price = parseFloat(this.dataset.price);
-                if (!validatePrice(productName, price)) {
-                    showToast('⚠️ ERRO: Preço inválido detectado.', 'error');
-                    return;
-                }
-                openModal(productName, price);
-            })
-        );
-
-        const selMem = document.getElementById('telegram-members-option');
-        const btnMem = document.getElementById('buy-telegram-members');
-        if (selMem && btnMem) {
-            selMem.addEventListener('change', function() {
-                const opt = this.options[this.selectedIndex];
-                const productName = opt.dataset.product;
-                const price = parseFloat(opt.value);
-                if (validatePrice(productName, price)) {
-                    btnMem.dataset.price = opt.value;
-                    btnMem.dataset.product = productName;
-                }
-            });
-        }
-
-        const manycamSelect = document.getElementById('manycam-select');
-        const manycamBtn = document.getElementById('manycam-buy');
-        if (manycamSelect && manycamBtn) {
-            manycamSelect.addEventListener('change', function() {
-                const opt = this.options[this.selectedIndex];
-                const productName = opt.dataset.product;
-                const price = parseFloat(opt.value);
-                if (validatePrice(productName, price)) {
-                    manycamBtn.dataset.price = opt.value;
-                    manycamBtn.dataset.product = productName;
-                }
-            });
-        }
-
-        window.addEventListener('scroll', () => {
-            document.getElementById('mainHeader').style.boxShadow = window.scrollY > 50 ? '0 4px 20px rgba(0,0,0,0.2)' : '0 1px 20px rgba(0,0,0,0.2)';
-        });
-
-        const mBtn = document.getElementById('mobileMenuBtn');
-        const nav = document.getElementById('navLinks');
-        mBtn?.addEventListener('click', () => {
-            nav.classList.toggle('active');
-            mBtn.innerHTML = nav.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
-        });
-        document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => {
-            nav.classList.remove('active');
-            mBtn.innerHTML = '<i class="fas fa-bars"></i>';
-        }));
-
-        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function(e) {
-            if (this.classList.contains('btn-buy') || this.classList.contains('footer-buy-link')) return;
-            e.preventDefault();
-            const t = document.querySelector(this.getAttribute('href'));
-            if (t) window.scrollTo({ top: t.offsetTop - 100, behavior: 'smooth' });
-        }));
-
-        document.querySelectorAll('.faq-item').forEach(item =>
-            item.querySelector('.faq-question').addEventListener('click', () => {
-                document.querySelectorAll('.faq-item').forEach(i => i !== item && i.classList.remove('active'));
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
                 item.classList.toggle('active');
-            })
-        );
-
-        const anim = document.querySelectorAll('.product-card,.channel-card,.security-item,.testimonial-card');
-        function doAnim() {
-            anim.forEach(el => {
-                if (el.getBoundingClientRect().top < window.innerHeight/1.2) {
-                    el.style.opacity = '1';
-                    el.style.transform = 'translateY(0)';
-                }
             });
-        }
-        window.addEventListener('load', () => {
-            anim.forEach(el => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(20px)';
-                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-            });
-            doAnim();
         });
-        window.addEventListener('scroll', doAnim);
 
-        const music = document.getElementById('backgroundMusic');
-        const mToggle = document.getElementById('musicToggle');
-        let playing = false;
-        if (music && mToggle) {
-            music.volume = 0.25;
-            mToggle.addEventListener('click', () => {
-                playing ? (music.pause(), mToggle.innerHTML='<i class="fas fa-play"></i>', playing=false)
-                        : music.play().then(() => { mToggle.innerHTML='<i class="fas fa-pause"></i>'; playing=true; }).catch(()=>{});
+        // Contador regressivo (simples, apenas decorativo)
+        let timerSeconds = 900; // 15 minutos
+        const promoTimer = document.getElementById('promoTimer');
+        if (promoTimer) {
+            setInterval(() => {
+                if (timerSeconds > 0) timerSeconds--;
+                const minutes = Math.floor(timerSeconds / 60);
+                const seconds = timerSeconds % 60;
+                promoTimer.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // ===== SISTEMA DE MANUTENÇÃO =====
+        // Toda compra agora abre o modal de manutenção e redireciona para o Telegram
+
+        // Função para abrir o modal de manutenção
+        function openMaintenanceModal(productName, productPrice) {
+            maintProductName.textContent = productName;
+            maintProductPrice.textContent = `R$ ${productPrice.replace('.', ',')}`;
+
+            // Configura o link do Telegram com a mensagem pré-formatada
+            const message = encodeURIComponent(`Olá! Tenho interesse no produto: ${productName} no valor de R$ ${productPrice.replace('.', ',')}. Gostaria de mais informações para finalizar a compra.`);
+            telegramSupportBtn.href = `${TELEGRAM_BASE_URL}${TELEGRAM_USER}?text=${message}`;
+
+            maintenanceModal.classList.add('active');
+        }
+
+        // Fechar modal ao clicar fora
+        maintenanceModal.addEventListener('click', (e) => {
+            if (e.target === maintenanceModal) {
+                maintenanceModal.classList.remove('active');
+            }
+        });
+
+        // Seleciona todos os botões de compra
+        const buyButtons = document.querySelectorAll('.btn-buy');
+
+        // Função para obter o nome e preço do produto a partir do botão e do select associado
+        function getProductInfo(button) {
+            let productName = button.getAttribute('data-product') || 'Produto';
+            let productPrice = button.getAttribute('data-price') || '0.00';
+
+            // Verifica se há um select próximo (pai ou irmão)
+            const parent = button.closest('.product-actions') || button.closest('.product-info');
+            if (parent) {
+                const select = parent.querySelector('.select-option');
+                if (select) {
+                    // Se o botão tiver um ID específico que corresponde a um select, usamos o select
+                    const selectedOption = select.options[select.selectedIndex];
+                    if (selectedOption) {
+                        productName = selectedOption.getAttribute('data-product') || selectedOption.textContent.trim();
+                        productPrice = selectedOption.value;
+                    }
+                }
+            }
+
+            return { productName, productPrice };
+        }
+
+        // Adiciona evento a cada botão de compra
+        buyButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const { productName, productPrice } = getProductInfo(button);
+                openMaintenanceModal(productName, productPrice);
             });
-            document.addEventListener('click', () => {
-                if (!playing) music.play().then(() => { mToggle.innerHTML='<i class="fas fa-pause"></i>'; playing=true; }).catch(()=>{});
-            }, { once: true });
-        }
+        });
 
-        const fp = [
-            {n:'ManyCam + Método', p:'R$49,90'}, {n:'ManyCam PRO', p:'R$39,90'}, {n:'Espelhador', p:'R$69,90'},
-            {n:'Clonador', p:'R$69,90'}, {n:'Combo', p:'R$299,90'}, {n:'KL V4.2 Semanal', p:'R$150,00'},
-            {n:'KL V4.2 Mensal', p:'R$350,00'}, {n:'KL V4.6', p:'R$449,90'},
-            {n:'KL V5.1.0', p:'R$749,90'}, {n:'BYPASS', p:'R$350,00'}, {n:'Esquema Honda', p:'R$449,00'},
-            {n:'Deepfake', p:'R$299,00'}
-        ];
-        const fn = ['Carlos','Ana','João','Maria','Pedro','Fernanda'];
-        const fi = ['S.','M.','P.','R.','F.'];
-        function fakeBuy() {
-            const p = fp[Math.floor(Math.random() * fp.length)];
-            const n = fn[Math.floor(Math.random() * fn.length)] + ' ' + fi[Math.floor(Math.random() * fi.length)];
-            showToast(`${n} comprou ${p.n} por ${p.p}`, 'info');
-            setTimeout(fakeBuy, 180000 + Math.random() * 120000);
-        }
-        setTimeout(fakeBuy, 60000);
+        // Atualiza o botão de compra do select (ex: ManyCam, KL Remota, Telegram Membros) quando a opção muda
+        document.querySelectorAll('.select-option').forEach(select => {
+            select.addEventListener('change', (e) => {
+                const selectedOption = e.target.options[e.target.selectedIndex];
+                if (!selectedOption) return;
+                const newProductName = selectedOption.getAttribute('data-product') || selectedOption.textContent.trim();
+                const newPrice = selectedOption.value;
 
-        setInterval(() => {
-            document.querySelectorAll('[data-price]').forEach(el => {
-                const productName = el.getAttribute('data-product');
-                const currentPrice = parseFloat(el.getAttribute('data-price'));
-                if (productName && OFFICIAL_PRICES[productName] && Math.abs(OFFICIAL_PRICES[productName] - currentPrice) > 0.01) {
-                    el.setAttribute('data-price', OFFICIAL_PRICES[productName].toString());
+                // Encontra o botão de compra associado
+                const parent = select.closest('.product-actions') || select.closest('.product-info');
+                if (parent) {
+                    const buyBtn = parent.querySelector('.btn-buy');
+                    if (buyBtn) {
+                        buyBtn.setAttribute('data-product', newProductName);
+                        buyBtn.setAttribute('data-price', newPrice);
+                    }
                 }
             });
-        }, 3000);
+        });
 
-    })();
+        // ===== FIM DO SISTEMA DE MANUTENÇÃO =====
+
+        // Música de fundo (simulação)
+        const musicToggle = document.getElementById('musicToggle');
+        let musicPlaying = false;
+        musicToggle.addEventListener('click', () => {
+            musicPlaying = !musicPlaying;
+            musicToggle.innerHTML = musicPlaying ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-music"></i>';
+            if (musicPlaying) {
+                showToast('Música ativada (simulação)');
+            } else {
+                showToast('Música desativada');
+            }
+        });
+
+        // Toast
+        function showToast(message, color = '#10b981') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.backgroundColor = color;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Lazy load de vídeos
+        function loadVideo(wrapper, videoId, startTime = 0) {
+            const iframe = document.createElement('iframe');
+            iframe.className = 'video-iframe';
+            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0${startTime ? `&start=${startTime}` : ''}`;
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+            iframe.allowFullscreen = true;
+
+            wrapper.innerHTML = '';
+            wrapper.appendChild(iframe);
+            wrapper.onclick = null; // Remove o evento de clique após carregar o vídeo
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            // Verifica se algum botão de compra antigo (checkout) ainda existe
+            // Como removemos o modal de pagamento, todos os botões .btn-buy agora são tratados acima
+            console.log('Sistema em modo de manutenção. Todas as compras são direcionadas ao suporte.');
+        });
     </script>
 </body>
 </html>
