@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
 
+    <!-- Segurança Meta Tags -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="X-Frame-Options" content="DENY">
     <meta http-equiv="X-XSS-Protection" content="1; mode=block">
@@ -25,6 +26,7 @@
         form-action 'self';
     ">
 
+    <!-- Google Ads -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17691475001"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -33,6 +35,7 @@
       gtag('config', 'AW-17691475001');
     </script>
 
+    <!-- Facebook Pixel -->
     <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -53,7 +56,7 @@
     <meta name="description" content="Soluções digitais premium para automação, gestão e alto desempenho. Ferramentas exclusivas, segurança total e entrega automática.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Mountains+of+Christmas:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="icon" href="img23.png" type="image/png">
 
@@ -76,6 +79,7 @@
             --xmas-red-dark: #991b1b;
             --xmas-green: #16a34a;
             --xmas-gold: #fbbf24;
+            --xmas-snow: #e0f2fe;
 
             --dark: #0a0a12;
             --darker: #05050a;
@@ -106,7 +110,7 @@
             color: var(--light);
             font-family: 'Inter', sans-serif;
             line-height: 1.7;
-            padding-top: 116px; /* Ajustado por causa do Banner Natal */
+            padding-top: 116px;
             overflow-x: hidden;
             -webkit-user-select: none;
             -moz-user-select: none;
@@ -153,20 +157,87 @@
             user-select: text;
         }
 
-        /* Banner Natal */
+        /* ===== BANNER DE NATAL MELHORADO ===== */
         .xmas-banner {
             position: fixed;
             top: 0; left: 0; width: 100%;
-            background: linear-gradient(90deg, #991b1b, var(--xmas-red), #b45309);
+            background: linear-gradient(90deg, #7f1d1d, #dc2626, #b45309, #dc2626, #7f1d1d);
+            background-size: 200% 100%;
+            animation: bannerGradient 6s ease infinite;
             color: white;
             text-align: center;
-            padding: 10px 15px;
-            font-size: 0.85rem;
+            padding: 12px 15px;
+            font-size: 0.9rem;
             font-weight: 800;
             z-index: 1002;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            box-shadow: 0 2px 20px rgba(220, 38, 38, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            overflow: hidden;
+        }
+
+        .xmas-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Ctext x='10' y='30' font-size='20' fill='rgba(255,255,255,0.15)'%3E❄%3C/text%3E%3Ctext x='40' y='50' font-size='14' fill='rgba(255,255,255,0.1)'%3E❄%3C/text%3E%3C/svg%3E");
+            background-repeat: repeat;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: snowScroll 20s linear infinite;
+        }
+
+        @keyframes bannerGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes snowScroll {
+            0% { background-position: 0 0; }
+            100% { background-position: 60px 60px; }
+        }
+
+        .xmas-banner .banner-text {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .xmas-banner .banner-text i {
+            font-size: 1.1rem;
+            animation: twinkle 1.5s ease-in-out infinite alternate;
+        }
+
+        .xmas-banner .banner-text i:nth-child(2) { animation-delay: 0.3s; }
+        .xmas-banner .banner-text i:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .xmas-banner .snowflake {
+            position: absolute;
+            color: white;
+            font-size: 1rem;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
         }
 
         header {
@@ -174,7 +245,7 @@
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             position: fixed;
-            top: 40px; /* Altura do Banner Natal */
+            top: 46px;
             left: 0;
             width: 100%;
             z-index: 1000;
@@ -376,12 +447,21 @@
         .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 35px var(--primary-glow); }
 
         .btn-xmas {
-            background: linear-gradient(135deg, var(--xmas-red), var(--xmas-gold));
+            background: linear-gradient(135deg, #b91c1c, #dc2626, #f59e0b);
+            background-size: 200% 200%;
+            animation: btnXmasGradient 3s ease infinite;
             color: white;
-            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.3);
+            box-shadow: 0 6px 25px rgba(220, 38, 38, 0.4);
+            border: 1px solid rgba(251, 191, 36, 0.3);
         }
 
-        .btn-xmas:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(220, 38, 38, 0.5); }
+        .btn-xmas:hover { transform: translateY(-2px); box-shadow: 0 10px 35px rgba(220, 38, 38, 0.6); }
+
+        @keyframes btnXmasGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
         .btn-secondary {
             background-color: transparent;
@@ -409,33 +489,76 @@
             box-shadow: none !important;
         }
 
+        /* ===== TIMER DE NATAL MELHORADO ===== */
         .promo-timer {
-            background: linear-gradient(135deg, rgba(220, 38, 38, 0.08), rgba(251, 191, 36, 0.04));
-            border: 1.5px solid rgba(220, 38, 38, 0.25);
-            border-radius: 50px;
-            padding: 16px 28px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(251, 191, 36, 0.06), rgba(22, 163, 74, 0.08));
+            border: 1.5px solid rgba(251, 191, 36, 0.3);
+            border-radius: 60px;
+            padding: 18px 30px;
             margin: 0 auto 50px;
-            max-width: 560px;
+            max-width: 620px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 18px;
-            box-shadow: 0 4px 25px rgba(220, 38, 38, 0.1);
+            box-shadow: 0 4px 30px rgba(220, 38, 38, 0.15), inset 0 0 30px rgba(251, 191, 36, 0.05);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            flex-wrap: wrap;
         }
-        .promo-timer i { color: var(--xmas-red); font-size: 1.7rem; }
-        .timer-text { font-size: 1.1rem; font-weight: 600; color: var(--light); white-space: nowrap; }
+
+        .promo-timer::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(251, 191, 36, 0.1), transparent, rgba(220, 38, 38, 0.1), transparent);
+            animation: timerRotate 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes timerRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .promo-timer > * { position: relative; z-index: 1; }
+
+        .promo-timer .timer-icon-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .promo-timer i {
+            color: var(--xmas-gold);
+            font-size: 1.8rem;
+            animation: twinkle 1.5s ease-in-out infinite alternate;
+        }
+
+        .timer-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--light);
+            white-space: nowrap;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
         .timer-clock {
-            background: var(--darker);
-            padding: 6px 18px;
+            background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+            padding: 8px 22px;
             border-radius: 40px;
             font-family: 'Space Grotesk', monospace;
-            font-size: 1.7rem;
+            font-size: 1.9rem;
             font-weight: 700;
-            color: var(--xmas-red);
-            letter-spacing: 2px;
-            border: 1px solid rgba(220, 38, 38, 0.3);
+            color: var(--xmas-gold);
+            letter-spacing: 3px;
+            border: 2px solid rgba(251, 191, 36, 0.4);
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.15), inset 0 0 15px rgba(251, 191, 36, 0.05);
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.4);
         }
 
         .section { padding: 70px 0; }
@@ -477,6 +600,17 @@
             box-shadow: 0 2px 12px rgba(0,0,0,0.08);
             backdrop-filter: blur(5px);
         }
+
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, transparent, var(--xmas-gold), var(--xmas-red), var(--xmas-green), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .product-card:hover::after { opacity: 1; }
 
         .product-card:hover {
             transform: translateY(-5px);
@@ -539,6 +673,16 @@
             pointer-events: none;
             border-bottom: 1px solid var(--border);
             transition: var(--transition);
+            position: relative;
+        }
+
+        .product-image::after {
+            content: '🎄';
+            position: absolute;
+            bottom: 8px;
+            right: 12px;
+            font-size: 1.2rem;
+            opacity: 0.3;
         }
 
         .product-card:hover .product-image { color: #c4b5fd; }
@@ -935,7 +1079,7 @@
         .faq-item.active .faq-question i { transform: rotate(180deg); color: var(--primary-light); }
         .faq-item.active .faq-answer { padding: 0 22px 20px; max-height: 500px; }
 
-        /* MODAL DE MANUTENÇÃO */
+        /* ===== MODAL DE MANUTENÇÃO ===== */
         .maintenance-modal {
             display: none;
             position: fixed;
@@ -954,16 +1098,26 @@
         .maintenance-modal.active { display: flex; }
 
         .maintenance-content {
-            background-color: var(--card);
+            background: linear-gradient(145deg, #151525, #0d0d18);
             border-radius: var(--radius-xl);
             padding: 40px 32px;
             max-width: 520px;
             width: 100%;
             position: relative;
-            border: 1px solid var(--border-light);
-            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 40px rgba(220, 38, 38, 0.1);
             text-align: center;
             animation: modalIn 0.3s ease;
+        }
+
+        .maintenance-content::before {
+            content: '🎄';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.5));
         }
 
         @keyframes modalIn {
@@ -975,6 +1129,7 @@
             font-size: 3.5rem;
             color: var(--xmas-gold);
             margin-bottom: 20px;
+            margin-top: 10px;
             animation: pulseIcon 2s infinite alternate;
         }
 
@@ -1002,10 +1157,10 @@
         }
 
         .maintenance-product-box {
-            background: rgba(220, 38, 38, 0.08);
-            border: 1px solid rgba(220, 38, 38, 0.25);
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(251, 191, 36, 0.06));
+            border: 1px solid rgba(251, 191, 36, 0.25);
             border-radius: var(--radius-md);
-            padding: 14px 20px;
+            padding: 16px 20px;
             margin-bottom: 24px;
             text-align: left;
         }
@@ -1027,10 +1182,11 @@
         }
 
         .maintenance-product-box .prod-price {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             font-weight: 700;
             color: var(--xmas-gold);
             font-family: 'Space Grotesk', sans-serif;
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
         }
 
         .btn-telegram-support {
@@ -1268,11 +1424,11 @@
             .support-fab { bottom: 88px; right: 14px; }
             .support-btn { width: 50px; height: 50px; font-size: 1.5rem; }
             .support-fab .support-label { font-size: 0.55rem; padding: 3px 8px; }
-            .promo-timer { padding: 12px 16px; gap: 10px; flex-wrap: wrap; text-align: center; }
-            .timer-text { font-size: 0.9rem; }
-            .timer-clock { font-size: 1.3rem; padding: 4px 12px; }
-            .payment-tabs { grid-template-columns: 1fr; gap: 8px; }
-            .payment-tab { flex-direction: row; }
+            .promo-timer { padding: 14px 16px; gap: 10px; flex-wrap: wrap; text-align: center; }
+            .timer-text { font-size: 0.85rem; }
+            .timer-clock { font-size: 1.4rem; padding: 5px 14px; }
+            .xmas-banner { font-size: 0.75rem; padding: 10px; }
+            .xmas-banner .banner-text { gap: 6px; }
         }
 
         @media (max-width: 480px) {
@@ -1287,7 +1443,42 @@
             .support-btn { width: 44px; height: 44px; font-size: 1.3rem; }
             .pix-cpf-fixo .cpf-value { font-size: 0.72rem; padding: 3px 8px; }
             .crypto-amount { font-size: 1.6rem; }
-            .xmas-banner { font-size: 0.7rem; padding: 8px; }
+            .xmas-banner { font-size: 0.65rem; padding: 8px; }
+            .xmas-banner .banner-text i { font-size: 0.9rem; }
+            .timer-clock { font-size: 1.2rem; letter-spacing: 2px; }
+        }
+
+        /* ===== PROTEÇÕES DE SEGURANÇA ===== */
+        /* Desabilita seleção de texto em toda a página */
+        body, html {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        /* Permite seleção apenas em inputs e textareas */
+        input, textarea, [contenteditable="true"] {
+            -webkit-user-select: text !important;
+            -moz-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+
+        /* Desabilita o arrastar de imagens */
+        img {
+            pointer-events: none;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            user-drag: none;
+        }
+
+        /* Esconde o conteúdo quando a janela é muito pequena (possível DevTools aberto) */
+        @media screen and (max-width: 0px) {
+            body { display: none !important; }
         }
     </style>
 </head>
@@ -1295,7 +1486,12 @@
 
     <!-- Banner de Natal -->
     <div class="xmas-banner">
-        <i class="fas fa-tree"></i> NATAL COLAB HOT PRO: Ofertas Especiais de Dezembro <i class="fas fa-gift"></i>
+        <div class="banner-text">
+            <i class="fas fa-tree"></i>
+            <span>NATAL COLAB HOT PRO: Ofertas Especiais de Dezembro</span>
+            <i class="fas fa-gift"></i>
+            <i class="fas fa-star"></i>
+        </div>
     </div>
 
     <header id="mainHeader">
@@ -1316,7 +1512,7 @@
 
     <div class="support-fab">
         <span class="support-label"><i class="fas fa-headset"></i> SUPORTE</span>
-        <a href="https://t.me/suphotvip" target="_blank" class="support-btn" aria-label="Suporte no Telegram">
+        <a href="https://t.me/suportecolabhot" target="_blank" class="support-btn" aria-label="Suporte no Telegram">
             <i class="fab fa-telegram-plane"></i>
             <span class="support-badge">ON</span>
         </a>
@@ -1341,8 +1537,11 @@
 
     <div class="container" style="margin-bottom: 20px;">
         <div class="promo-timer">
-            <i class="fas fa-hourglass-half"></i>
-            <span class="timer-text">OFERTA DE NATAL termina em:</span>
+            <div class="timer-icon-wrap">
+                <i class="fas fa-hourglass-half"></i>
+                <i class="fas fa-gift" style="font-size: 1.3rem; animation-delay: 0.5s;"></i>
+            </div>
+            <span class="timer-text">Oferta de Natal termina em:</span>
             <span class="timer-clock" id="promoTimer">15:00</span>
         </div>
     </div>
@@ -1393,7 +1592,7 @@
                             <div class="feature"><i class="fas fa-check"></i><span>Atualizações gratuitas</span></div>
                         </div>
                         <div class="video-wrapper" onclick="loadVideo(this, 'DfJgaduP4KM', 39)">
-                            <img src="https://img.youtube.com/vi/DfJgaduP4KM/hqdefault.jpg" class="video-thumbnail" alt="Tutorial ManyCam">
+                            <img src="https://img.youtube.com/vi/DfJgaduP4KM/hqdefault.jpg" class="video-thumbnail" alt="Tutorial ManyCam" draggable="false">
                             <div class="play-btn"><i class="fas fa-play"></i></div>
                             <div class="video-overlay-text">Tutorial: ManyCam PRO</div>
                         </div>
@@ -1420,7 +1619,7 @@
                             <div class="feature"><i class="fas fa-check"></i><span>Configuração simples</span></div>
                         </div>
                         <div class="video-wrapper" onclick="loadVideo(this, 'dxdpPRZYGLE', 32)">
-                            <img src="https://img.youtube.com/vi/dxdpPRZYGLE/hqdefault.jpg" class="video-thumbnail" alt="Tutorial Tela Cheia">
+                            <img src="https://img.youtube.com/vi/dxdpPRZYGLE/hqdefault.jpg" class="video-thumbnail" alt="Tutorial Tela Cheia" draggable="false">
                             <div class="play-btn"><i class="fas fa-play"></i></div>
                             <div class="video-overlay-text">Tutorial: Método Tela Cheia</div>
                         </div>
@@ -1447,7 +1646,7 @@
                             <div class="feature"><i class="fas fa-check"></i><span>Múltiplos links de substituição</span></div>
                         </div>
                         <div class="video-wrapper" onclick="loadVideo(this, 'HmgPtpo80vM')">
-                            <img src="https://img.youtube.com/vi/HmgPtpo80vM/hqdefault.jpg" class="video-thumbnail" alt="Tutorial Espelhador">
+                            <img src="https://img.youtube.com/vi/HmgPtpo80vM/hqdefault.jpg" class="video-thumbnail" alt="Tutorial Espelhador" draggable="false">
                             <div class="play-btn"><i class="fas fa-play"></i></div>
                             <div class="video-overlay-text">Tutorial: Espelhador de Canais</div>
                         </div>
@@ -1475,7 +1674,7 @@
                             <div class="feature"><i class="fas fa-check"></i><span>Filtros avançados</span></div>
                         </div>
                         <div class="video-wrapper" onclick="loadVideo(this, 'S65f1lhob8w', 2)">
-                            <img src="https://img.youtube.com/vi/S65f1lhob8w/hqdefault.jpg" class="video-thumbnail" alt="Tutorial Clonador">
+                            <img src="https://img.youtube.com/vi/S65f1lhob8w/hqdefault.jpg" class="video-thumbnail" alt="Tutorial Clonador" draggable="false">
                             <div class="play-btn"><i class="fas fa-play"></i></div>
                             <div class="video-overlay-text">Tutorial: Clonador de Canais</div>
                         </div>
@@ -1503,7 +1702,7 @@
                             <div class="feature"><i class="fas fa-check"></i><span>Múltiplos formatos</span></div>
                         </div>
                         <div class="video-wrapper" onclick="loadVideo(this, 'O8DK-F4r6hw', 3)">
-                            <img src="https://img.youtube.com/vi/O8DK-F4r6hw/hqdefault.jpg" class="video-thumbnail" alt="Tutorial Editor">
+                            <img src="https://img.youtube.com/vi/O8DK-F4r6hw/hqdefault.jpg" class="video-thumbnail" alt="Tutorial Editor" draggable="false">
                             <div class="play-btn"><i class="fas fa-play"></i></div>
                             <div class="video-overlay-text">Tutorial: Editor de Mídia</div>
                         </div>
@@ -1570,7 +1769,7 @@
                             <div class="feature"><i class="fas fa-check"></i><span>Pacotes sob demanda</span></div>
                         </div>
                         <div class="video-wrapper" onclick="loadVideo(this, 'zava6nnzdOg')">
-                            <img src="https://img.youtube.com/vi/zava6nnzdOg/hqdefault.jpg" class="video-thumbnail" alt="Tutorial Telegram">
+                            <img src="https://img.youtube.com/vi/zava6nnzdOg/hqdefault.jpg" class="video-thumbnail" alt="Tutorial Telegram" draggable="false">
                             <div class="play-btn"><i class="fas fa-play"></i></div>
                             <div class="video-overlay-text">Tutorial: Membros Telegram</div>
                         </div>
@@ -1614,7 +1813,7 @@
                             <div class="feature"><i class="fas fa-check-circle"></i><span>🔓 Bypass incluso</span></div>
                         </div>
                         <div class="video-wrapper" onclick="loadVideo(this, '2_kkei-jfFc')">
-                            <img src="https://img.youtube.com/vi/2_kkei-jfFc/hqdefault.jpg" class="video-thumbnail" alt="Tutorial V4.2">
+                            <img src="https://img.youtube.com/vi/2_kkei-jfFc/hqdefault.jpg" class="video-thumbnail" alt="Tutorial V4.2" draggable="false">
                             <div class="play-btn"><i class="fas fa-play"></i></div>
                             <div class="video-overlay-text">Tutorial de instalação — V4.2</div>
                         </div>
@@ -1641,7 +1840,7 @@
                             <div class="feature"><i class="fas fa-shield-alt"></i><span>🛡️ Bypass atualizado</span></div>
                         </div>
                         <div class="video-wrapper" onclick="loadVideo(this, '51AJCEad5cc')">
-                            <img src="https://img.youtube.com/vi/51AJCEad5cc/hqdefault.jpg" class="video-thumbnail" alt="Tutorial V4.6">
+                            <img src="https://img.youtube.com/vi/51AJCEad5cc/hqdefault.jpg" class="video-thumbnail" alt="Tutorial V4.6" draggable="false">
                             <div class="play-btn"><i class="fas fa-play"></i></div>
                             <div class="video-overlay-text">Tutorial de instalação — V4.6</div>
                         </div>
@@ -1668,7 +1867,7 @@
                             <div class="feature"><i class="fas fa-check-circle"></i><span>✅ Última atualização</span></div>
                         </div>
                         <div class="video-wrapper" onclick="loadVideo(this, '2_kkei-jfFc')">
-                            <img src="https://img.youtube.com/vi/2_kkei-jfFc/hqdefault.jpg" class="video-thumbnail" alt="Tutorial V5.1.0">
+                            <img src="https://img.youtube.com/vi/2_kkei-jfFc/hqdefault.jpg" class="video-thumbnail" alt="Tutorial V5.1.0" draggable="false">
                             <div class="play-btn"><i class="fas fa-play"></i></div>
                             <div class="video-overlay-text">Tutorial KL Remota</div>
                         </div>
@@ -1771,7 +1970,7 @@
                             <div class="feature"><i class="fas fa-download"></i><span>⚙️ Instalação inclusa</span></div>
                         </div>
                         <div class="video-wrapper" onclick="loadVideo(this, '455uat8Dl_g')">
-                            <img src="https://img.youtube.com/vi/455uat8Dl_g/hqdefault.jpg" class="video-thumbnail" alt="Tutorial Deepfake">
+                            <img src="https://img.youtube.com/vi/455uat8Dl_g/hqdefault.jpg" class="video-thumbnail" alt="Tutorial Deepfake" draggable="false">
                             <div class="play-btn"><i class="fas fa-play"></i></div>
                             <div class="video-overlay-text">Tutorial de instalação — Deepfake</div>
                         </div>
@@ -1905,11 +2104,11 @@
             </div>
             <div class="faq-item active">
                 <div class="faq-question"><span>Como faço para comprar?</span><i class="fas fa-chevron-down"></i></div>
-                <div class="faq-answer"><p>Clique em "Comprar Agora", escolha entre PIX ou USDT (cripto), preencha os dados e finalize. O acesso é liberado automaticamente após a confirmação do pagamento.</p></div>
+                <div class="faq-answer"><p>Devido à manutenção do sistema de checkout automático, todas as compras estão sendo realizadas de forma manual e humanizada diretamente com nossa equipe de suporte no Telegram (<strong>@suportecolabhot</strong>). Clique em "Comprar Agora" em qualquer produto para ser redirecionado com a mensagem pré-formatada.</p></div>
             </div>
             <div class="faq-item">
                 <div class="faq-question"><span>Como recebo os produtos?</span><i class="fas fa-chevron-down"></i></div>
-                <div class="faq-answer"><p>A entrega é automática. Após a confirmação do pagamento, você recebe o acesso imediatamente na plataforma.</p></div>
+                <div class="faq-answer"><p>Após a confirmação do pagamento (realizado via suporte no Telegram), o acesso é liberado imediatamente pela nossa equipe.</p></div>
             </div>
             <div class="faq-item">
                 <div class="faq-question"><span>Os produtos têm garantia?</span><i class="fas fa-chevron-down"></i></div>
@@ -1929,7 +2128,7 @@
             </div>
             <div class="faq-item">
                 <div class="faq-question"><span>Posso pagar com criptomoedas?</span><i class="fas fa-chevron-down"></i></div>
-                <div class="faq-answer"><p>Sim! Aceitamos USDT TRC-20. No checkout, selecione a opção "Cripto" e envie o valor equivalente ao endereço exibido. Após a confirmação, seu acesso é liberado automaticamente.</p></div>
+                <div class="faq-answer"><p>Sim! Aceitamos USDT TRC-20. O pagamento e a confirmação são tratados diretamente com nossa equipe de suporte no Telegram.</p></div>
             </div>
             <div class="faq-item">
                 <div class="faq-question"><span>Existe teste grátis da KL Remota?</span><i class="fas fa-chevron-down"></i></div>
@@ -1938,7 +2137,7 @@
         </div>
     </section>
 
-    <!-- Modal de Manutenção (substitui o checkout) -->
+    <!-- Modal de Manutenção -->
     <div id="maintenanceModal" class="maintenance-modal">
         <div class="maintenance-content">
             <div class="maintenance-icon">
@@ -1963,13 +2162,10 @@
             </a>
 
             <p class="maintenance-footer-note">
-                <i class="fas fa-check-circle"></i> Atendimento exclusivo via <strong>@suphotvip</strong>
+                <i class="fas fa-check-circle"></i> Atendimento exclusivo via <strong>@suportecolabhot</strong>
             </p>
         </div>
     </div>
-
-    <!-- O modal de pagamento original foi removido, mas mantive os IDs de produtos para referência -->
-    <!-- O restante do código JavaScript será responsável por abrir o modal de manutenção -->
 
     <footer>
         <div class="container">
@@ -1990,7 +2186,7 @@
                 <div class="footer-column">
                     <h4>Suporte</h4>
                     <ul class="footer-links">
-                        <li><a href="https://t.me/suphotvip" target="_blank">Telegram: @suphotvip</a></li>
+                        <li><a href="https://t.me/suportecolabhot" target="_blank">Telegram: @suportecolabhot</a></li>
                         <li><a href="https://t.me/+Dij9Byo_W4k1ZWYx" target="_blank">Canal Oficial</a></li>
                         <li><a href="https://t.me/+NcURgd7COrVhYTUx" target="_blank">Feedbacks</a></li>
                     </ul>
@@ -2019,11 +2215,90 @@
     <div class="toast" id="toast"></div>
 
     <script>
-        // Configurações gerais
-        const TELEGRAM_USER = 'suphotvip';
+        // ===== SEGURANÇA =====
+        // Bloqueia menu de contexto (clique direito)
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Bloqueia atalhos de teclado para DevTools e inspeção
+        document.addEventListener('keydown', function(e) {
+            // F12
+            if (e.key === 'F12' || e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C' || e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+U (view source)
+            if (e.ctrlKey && (e.key === 'U' || e.keyCode === 85)) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+S (salvar)
+            if (e.ctrlKey && (e.key === 'S' || e.keyCode === 83)) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+P (imprimir)
+            if (e.ctrlKey && (e.key === 'P' || e.keyCode === 80)) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+A (selecionar tudo)
+            if (e.ctrlKey && (e.key === 'A' || e.keyCode === 65)) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Bloqueia arrastar de imagens
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Bloqueia seleção de texto (já aplicado via CSS, mas reforçando)
+        document.addEventListener('selectstart', function(e) {
+            if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' && e.target.isContentEditable !== true) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Detecção de DevTools aberto (redireciona para uma página em branco)
+        (function() {
+            const threshold = 160;
+            const check = function() {
+                if (window.outerWidth - window.innerWidth > threshold || window.outerHeight - window.innerHeight > threshold) {
+                    // DevTools provavelmente aberto
+                    document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0a0a12;color:#ef4444;font-family:sans-serif;font-size:1.5rem;text-align:center;padding:20px;">Acesso não autorizado detectado.<br>Feche as ferramentas de desenvolvedor e recarregue a página.</div>';
+                    // Opcional: window.location.href = 'about:blank';
+                }
+            };
+            setInterval(check, 1000);
+        })();
+
+        // Desabilita console (dificulta inspeção)
+        (function() {
+            const noop = function() {};
+            const methods = ['log', 'debug', 'info', 'warn', 'error', 'assert', 'clear', 'count', 'dir', 'dirxml', 'group', 'groupCollapsed', 'groupEnd', 'table', 'time', 'timeEnd', 'trace'];
+            const console = window.console || {};
+            for (let i = 0; i < methods.length; i++) {
+                console[methods[i]] = noop;
+            }
+        })();
+
+        // ===== CONFIGURAÇÕES GERAIS =====
+        const TELEGRAM_USER = 'suportecolabhot';
         const TELEGRAM_BASE_URL = 'https://t.me/';
 
-        // Elementos do DOM
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
         const maintenanceModal = document.getElementById('maintenanceModal');
@@ -2053,7 +2328,7 @@
             });
         });
 
-        // Contador regressivo (simples, apenas decorativo)
+        // Contador regressivo
         let timerSeconds = 900; // 15 minutos
         const promoTimer = document.getElementById('promoTimer');
         if (promoTimer) {
@@ -2066,41 +2341,32 @@
         }
 
         // ===== SISTEMA DE MANUTENÇÃO =====
-        // Toda compra agora abre o modal de manutenção e redireciona para o Telegram
-
-        // Função para abrir o modal de manutenção
         function openMaintenanceModal(productName, productPrice) {
             maintProductName.textContent = productName;
             maintProductPrice.textContent = `R$ ${productPrice.replace('.', ',')}`;
 
-            // Configura o link do Telegram com a mensagem pré-formatada
             const message = encodeURIComponent(`Olá! Tenho interesse no produto: ${productName} no valor de R$ ${productPrice.replace('.', ',')}. Gostaria de mais informações para finalizar a compra.`);
             telegramSupportBtn.href = `${TELEGRAM_BASE_URL}${TELEGRAM_USER}?text=${message}`;
 
             maintenanceModal.classList.add('active');
         }
 
-        // Fechar modal ao clicar fora
         maintenanceModal.addEventListener('click', (e) => {
             if (e.target === maintenanceModal) {
                 maintenanceModal.classList.remove('active');
             }
         });
 
-        // Seleciona todos os botões de compra
         const buyButtons = document.querySelectorAll('.btn-buy');
 
-        // Função para obter o nome e preço do produto a partir do botão e do select associado
         function getProductInfo(button) {
             let productName = button.getAttribute('data-product') || 'Produto';
             let productPrice = button.getAttribute('data-price') || '0.00';
 
-            // Verifica se há um select próximo (pai ou irmão)
             const parent = button.closest('.product-actions') || button.closest('.product-info');
             if (parent) {
                 const select = parent.querySelector('.select-option');
                 if (select) {
-                    // Se o botão tiver um ID específico que corresponde a um select, usamos o select
                     const selectedOption = select.options[select.selectedIndex];
                     if (selectedOption) {
                         productName = selectedOption.getAttribute('data-product') || selectedOption.textContent.trim();
@@ -2112,7 +2378,6 @@
             return { productName, productPrice };
         }
 
-        // Adiciona evento a cada botão de compra
         buyButtons.forEach(button => {
             button.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -2121,7 +2386,6 @@
             });
         });
 
-        // Atualiza o botão de compra do select (ex: ManyCam, KL Remota, Telegram Membros) quando a opção muda
         document.querySelectorAll('.select-option').forEach(select => {
             select.addEventListener('change', (e) => {
                 const selectedOption = e.target.options[e.target.selectedIndex];
@@ -2129,7 +2393,6 @@
                 const newProductName = selectedOption.getAttribute('data-product') || selectedOption.textContent.trim();
                 const newPrice = selectedOption.value;
 
-                // Encontra o botão de compra associado
                 const parent = select.closest('.product-actions') || select.closest('.product-info');
                 if (parent) {
                     const buyBtn = parent.querySelector('.btn-buy');
@@ -2140,8 +2403,6 @@
                 }
             });
         });
-
-        // ===== FIM DO SISTEMA DE MANUTENÇÃO =====
 
         // Música de fundo (simulação)
         const musicToggle = document.getElementById('musicToggle');
@@ -2177,14 +2438,12 @@
 
             wrapper.innerHTML = '';
             wrapper.appendChild(iframe);
-            wrapper.onclick = null; // Remove o evento de clique após carregar o vídeo
+            wrapper.onclick = null;
         }
 
         // Inicialização
         document.addEventListener('DOMContentLoaded', () => {
-            // Verifica se algum botão de compra antigo (checkout) ainda existe
-            // Como removemos o modal de pagamento, todos os botões .btn-buy agora são tratados acima
-            console.log('Sistema em modo de manutenção. Todas as compras são direcionadas ao suporte.');
+            // Sistema em modo de manutenção
         });
     </script>
 </body>
